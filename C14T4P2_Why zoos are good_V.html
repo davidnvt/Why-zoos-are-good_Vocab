@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Vocab Booster • Wildlife &amp; Conservation</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root {
+  --navy:#14324d; --blue:#1f6392; --blue-soft:#e8f1f8; --amber:#f5a524; --amber-soft:#fff5dc;
+  --green:#15803d; --green-soft:#e6f5eb; --red:#c2410c; --red-soft:#fdebe2;
+  --line:#dde6ee; --text:#1b2b3a; --muted:#5f7385; --bg:#f4f7fb; --stick:110px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Segoe UI', system-ui, -apple-system, Roboto, sans-serif; background:var(--bg); color:var(--text); font-size:17px; line-height:1.55; }
+
+/* Header + tabs */
+.top { position:sticky; top:0; z-index:100; background:var(--navy); color:#fff; box-shadow:0 2px 12px rgba(0,0,0,.15); }
+.top-inner { max-width:1100px; margin:0 auto; padding:12px 20px 6px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.brand { display:flex; align-items:center; gap:12px; }
+.brand-logo { width:42px; height:42px; border-radius:12px; background:var(--amber); color:var(--navy); display:flex; align-items:center; justify-content:center; font-size:1.25rem; }
+.brand-title { font-weight:800; letter-spacing:.05em; font-size:1.08rem; }
+.brand-sub { font-size:.8rem; opacity:.75; }
+.fb-link { color:var(--navy); background:var(--amber); padding:7px 16px; border-radius:999px; text-decoration:none; font-weight:600; font-size:.88rem; }
+.fb-link:hover { filter:brightness(1.05); }
+.tabs { max-width:1100px; margin:0 auto; padding:0 12px; display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; }
+.tabs::-webkit-scrollbar { display:none; }
+.tab { flex:0 0 auto; background:none; border:none; color:rgba(255,255,255,.68); padding:10px 14px; font:inherit; font-size:.92rem; font-weight:600; cursor:pointer; border-bottom:3px solid transparent; white-space:nowrap; }
+.tab:hover { color:#fff; }
+.tab.active { color:#fff; border-bottom-color:var(--amber); }
+.tab i { margin-right:6px; }
+
+main { max-width:1100px; margin:0 auto; padding:26px 20px 90px; }
+.pane { display:none; }
+.pane.active { display:block; animation:fade .2s ease; }
+@keyframes fade { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+
+.pane-head { display:flex; justify-content:space-between; align-items:flex-end; gap:14px; flex-wrap:wrap; margin-bottom:18px; }
+.pane-title { font-size:1.45rem; font-weight:800; color:var(--navy); }
+.pane-desc { color:var(--muted); font-size:.93rem; max-width:640px; }
+.actions { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.score { font-weight:700; background:var(--blue-soft); color:var(--blue); padding:7px 14px; border-radius:999px; font-size:.9rem; }
+.btn { font:inherit; font-size:.9rem; font-weight:600; border-radius:999px; padding:8px 18px; cursor:pointer; border:1px solid var(--line); background:#fff; color:var(--blue); }
+.btn:hover { background:var(--blue-soft); }
+.btn.primary { background:var(--blue); color:#fff; border-color:var(--blue); }
+.btn.primary:hover { background:#174f76; }
+.btn:disabled { opacity:.45; cursor:not-allowed; }
+.pos { display:inline-block; font-size:.72rem; font-weight:700; background:var(--amber-soft); color:#94570a; padding:1px 9px; border-radius:20px; vertical-align:middle; }
+
+/* Learn */
+.search { width:100%; max-width:360px; padding:9px 16px; border-radius:999px; border:1px solid var(--line); font:inherit; font-size:.95rem; outline:none; background:#fff; }
+.search:focus { border-color:var(--blue); box-shadow:0 0 0 3px rgba(31,99,146,.12); }
+.vocab-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(440px, 1fr)); gap:16px; }
+@media (max-width:560px) { .vocab-grid { grid-template-columns:1fr; } }
+.card { background:#fff; border:1px solid var(--line); border-radius:18px; padding:18px 20px; }
+.vc-head { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding-bottom:10px; margin-bottom:10px; border-bottom:1px solid var(--line); }
+.vc-num { color:var(--muted); font-weight:700; font-size:.85rem; }
+.vc-word { font-size:1.45rem; font-weight:800; color:var(--navy); }
+.vc-ipa { color:var(--blue); }
+.say { background:var(--blue-soft); border:none; border-radius:50%; width:32px; height:32px; cursor:pointer; color:var(--blue); margin-left:auto; }
+.say:hover { background:var(--amber); color:var(--navy); }
+.say.small { width:24px; height:24px; font-size:.7rem; margin-left:4px; vertical-align:middle; }
+.vc-vi { font-weight:700; color:#a24d07; }
+.vc-def { color:var(--muted); font-size:.95rem; margin-bottom:6px; }
+.vc-label { font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); margin:12px 0 5px; }
+.vc-usage { padding-left:18px; font-size:.95rem; }
+.vc-usage li { margin-bottom:3px; }
+.vc-ex { border-left:3px solid var(--blue-soft); padding:2px 0 2px 12px; margin-bottom:8px; font-size:.95rem; }
+.vc-ex-vi { color:var(--muted); font-style:italic; font-size:.9rem; }
+.vc-syn { margin-top:10px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:.85rem; }
+.vc-syn span { background:var(--green-soft); color:var(--green); padding:2px 10px; border-radius:20px; }
+.vc-note { margin-top:10px; background:var(--amber-soft); border-radius:10px; padding:8px 12px; font-size:.88rem; }
+
+/* MCQ */
+.q-list { display:flex; flex-direction:column; gap:14px; }
+.q { background:#fff; border:1px solid var(--line); border-radius:18px; padding:18px 20px; }
+.q-text { font-weight:600; margin-bottom:12px; font-size:1.05rem; }
+.q-num { color:var(--blue); font-weight:800; margin-right:6px; }
+.opts { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+@media (max-width:680px) { .opts { grid-template-columns:1fr; } }
+.opt { display:flex; gap:10px; align-items:flex-start; text-align:left; font:inherit; font-size:.95rem; background:#f8fafc; border:1.5px solid var(--line); border-radius:12px; padding:10px 14px; cursor:pointer; color:var(--text); }
+.opt:hover { border-color:var(--blue); background:var(--blue-soft); }
+.opt .key { flex:0 0 26px; height:26px; border-radius:50%; background:#fff; border:1px solid var(--line); display:inline-flex; align-items:center; justify-content:center; font-size:.8rem; font-weight:700; color:var(--muted); }
+.q.done .opt { cursor:default; }
+.q.done .opt:hover { border-color:var(--line); background:#f8fafc; }
+.q.done .opt:not(.right):not(.wrong) { opacity:.55; }
+.opt.right, .q.done .opt.right:hover { border-color:var(--green); background:var(--green-soft); }
+.opt.right .key { background:var(--green); color:#fff; border-color:var(--green); }
+.opt.wrong, .q.done .opt.wrong:hover { border-color:var(--red); background:var(--red-soft); }
+.opt.wrong .key { background:var(--red); color:#fff; border-color:var(--red); }
+.fb { margin-top:12px; padding:10px 14px; border-radius:12px; font-size:.9rem; line-height:1.65; }
+.fb.ok { background:var(--green-soft); }
+.fb.no { background:var(--red-soft); }
+.gap { display:inline-block; min-width:90px; border-bottom:2px solid #9fb6c8; text-align:center; }
+.gap.filled { color:var(--green); font-weight:700; border-bottom-color:var(--green); min-width:0; padding:0 4px; }
+
+/* Fill-in (word bank + inline slots) */
+.bank { position:sticky; top:var(--stick); z-index:50; background:#fff; border:1px solid var(--line); border-radius:16px; padding:12px 16px; margin-bottom:18px; box-shadow:0 8px 18px rgba(20,50,77,.08); }
+.bank-label { font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); margin-bottom:8px; }
+.chips { display:flex; flex-wrap:wrap; gap:8px; }
+.chip { font:inherit; font-size:.95rem; font-weight:600; background:var(--blue); color:#fff; border:none; border-radius:10px; padding:6px 14px; cursor:grab; user-select:none; touch-action:none; box-shadow:0 2px 0 #134a70; }
+.chip:hover { background:#174f76; }
+.chip.used { background:#eef1f4; color:#aab4be; text-decoration:line-through; cursor:default; box-shadow:none; }
+.chip.dragging, .slot.dragging { opacity:.35; }
+.ghost { position:fixed; left:0; top:0; z-index:1000; pointer-events:none; background:var(--amber); color:var(--navy); font-weight:700; font-size:1rem; padding:7px 16px; border-radius:10px; box-shadow:0 12px 26px rgba(0,0,0,.28); white-space:nowrap; }
+body.is-dragging, body.is-dragging * { cursor:grabbing !important; user-select:none; }
+.items { display:flex; flex-direction:column; gap:10px; }
+.item { background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 18px; }
+.item-line { display:flex; gap:12px; align-items:baseline; }
+.item-num { flex:0 0 28px; height:28px; border-radius:50%; background:var(--blue-soft); color:var(--blue); font-weight:700; font-size:.85rem; display:inline-flex; align-items:center; justify-content:center; }
+.item-body { line-height:2; }
+.slot { font:inherit; font-weight:700; display:inline-block; min-width:130px; padding:0 12px; margin:0 3px; border:none; border-bottom:2px dashed #9fb6c8; background:#f5f8fb; border-radius:6px 6px 0 0; color:var(--blue); cursor:pointer; text-align:center; line-height:1.8; }
+.slot.empty { color:#a9bccb; font-weight:500; }
+.slot:not(.empty) { cursor:grab; touch-action:none; }
+.slot.over { background:var(--amber-soft); border-bottom:2px solid var(--amber); transform:scale(1.06); }
+.slot.pop { animation:pop .25s; }
+@keyframes pop { 50% { transform:scale(1.1); } }
+.checked .slot { cursor:default; }
+.slot.right { background:var(--green-soft); border-bottom:2px solid var(--green); color:var(--green); cursor:default; }
+.slot.wrong { background:var(--red-soft); border-bottom:2px solid var(--red); color:var(--red); cursor:default; text-decoration:line-through; }
+.fix { color:var(--green); font-weight:700; margin-right:4px; }
+.def { color:var(--text); }
+.expl { margin-top:8px; margin-left:40px; padding:8px 12px; border-radius:10px; background:#f8fafc; font-size:.87rem; color:var(--muted); line-height:1.6; }
+.result { display:none; margin-top:18px; padding:14px 18px; border-radius:14px; font-weight:600; }
+.result.good { background:var(--green-soft); color:var(--green); }
+.result.mid { background:var(--amber-soft); color:#8a520a; }
+@media (max-width:560px) { .expl { margin-left:0; } .slot { min-width:100px; } .chip { font-size:.88rem; padding:5px 11px; } .bank { padding:10px 12px; } .top-inner { padding:10px 14px 4px; } .fb-link { padding:5px 12px; font-size:.8rem; } .brand-logo { width:34px; height:34px; font-size:1rem; } main { padding:18px 12px 80px; } .pane-title { font-size:1.2rem; } }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <div class="brand-logo"><i class="fas fa-bolt"></i></div>
+      <div><div class="brand-title">IELTS VOCAB BOOSTER</div><div class="brand-sub">Unit: Wildlife &amp; Conservation · 26 từ vựng</div></div>
+    </div>
+    <a class="fb-link" href="https://www.facebook.com/nvtielts/" target="_blank"><i class="fab fa-facebook-f"></i> Nguyễn Văn Thắng</a>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button class="tab" data-tab="learn"><i class="fas fa-book-open"></i>Học từ</button>
+    <button class="tab" data-tab="mcqDef"><i class="fas fa-list-check"></i>Chọn nghĩa</button>
+    <button class="tab" data-tab="mcqFill"><i class="fas fa-spell-check"></i>Chọn từ</button>
+    <button class="tab" data-tab="matching"><i class="fas fa-link"></i>Nối nghĩa</button>
+    <button class="tab" data-tab="comp1"><i class="fas fa-pen"></i>Điền từ 1</button>
+    <button class="tab" data-tab="comp2"><i class="fas fa-pen"></i>Điền từ 2</button>
+    <button class="tab" data-tab="comp3"><i class="fas fa-pen"></i>Điền từ 3</button>
+    <button class="tab" data-tab="comp4"><i class="fas fa-pen"></i>Điền từ 4</button>
+  </nav>
+</div>
+
+<main id="main"></main>
+
+<script>
+// ======================== DATA ========================
+const W = [
+  { w: "supplement", pos: "n", ipa: "/ˈsʌplɪmənt/", vi: "chất bổ sung, thực phẩm bổ sung; phần bổ sung",
+    def: "something added to improve or complete something else, especially a pill or food that gives extra nutrients",
+    usage: ["<b>a vitamin / dietary supplement</b> – viên vitamin / thực phẩm bổ sung", "<b>take supplements</b> – uống thực phẩm bổ sung", "<b>a supplement to sth</b> – phần bổ sung cho cái gì"],
+    ex: [ { en: "Many athletes take protein supplements after training.", vi: "Nhiều vận động viên dùng thực phẩm bổ sung protein sau khi tập." },
+          { en: "Zoo animals are often given vitamin supplements to stay healthy.", vi: "Động vật trong vườn thú thường được bổ sung vitamin để khỏe mạnh." } ],
+    syn: ["addition", "additive", "extra"],
+    note: "Động từ <b>supplement</b> đọc /ˈsʌplɪment/: <i>supplement your income</i> = kiếm thêm thu nhập. Tính từ: <b>supplementary</b>." },
+
+  { w: "predator", pos: "n", ipa: "/ˈpredətə(r)/", vi: "động vật săn mồi, kẻ săn mồi",
+    def: "an animal that kills and eats other animals",
+    usage: ["<b>natural predator</b> – kẻ thù tự nhiên", "<b>top / apex predator</b> – loài săn mồi đứng đầu chuỗi thức ăn", "<b>protect sth from predators</b> – bảo vệ khỏi kẻ săn mồi"],
+    ex: [ { en: "Sharks are the top predators in the ocean.", vi: "Cá mập là loài săn mồi đứng đầu đại dương." },
+          { en: "The island's birds had no natural predators until humans arrived.", vi: "Chim trên đảo không có kẻ thù tự nhiên cho đến khi con người đến." } ],
+    syn: ["hunter", "carnivore", "killer"],
+    note: "Trái nghĩa: <b>prey</b> (con mồi). Tính từ: <b>predatory</b>." },
+
+  { w: "parasite", pos: "n", ipa: "/ˈpærəsaɪt/", vi: "ký sinh trùng, sinh vật ký sinh; kẻ ăn bám",
+    def: "a plant or animal that lives on or inside another one and gets its food from it",
+    usage: ["<b>a parasite on / in sth</b> – sinh vật ký sinh trên / trong...", "<b>carry / spread parasites</b> – mang / lây ký sinh trùng", "Nghĩa bóng: <b>a social parasite</b> – kẻ ăn bám xã hội"],
+    ex: [ { en: "Ticks are parasites that feed on the blood of animals.", vi: "Ve là loài ký sinh hút máu động vật." },
+          { en: "Some wild fish carry parasites that can harm humans.", vi: "Một số loài cá tự nhiên mang ký sinh trùng có thể gây hại cho người." } ],
+    syn: ["bloodsucker", "leech", "freeloader"],
+    note: "Tính từ: <b>parasitic</b>. Sinh vật bị ký sinh gọi là <b>host</b> (vật chủ)." },
+
+  { w: "captive", pos: "adj", ipa: "/ˈkæptɪv/", vi: "bị giam cầm, bị nuôi nhốt",
+    def: "kept in a place such as a zoo or prison and not allowed to leave",
+    usage: ["<b>captive animals / elephants</b> – động vật / voi bị nuôi nhốt", "<b>hold / keep sb captive</b> – giam giữ ai", "<b>captive breeding</b> – nhân giống trong điều kiện nuôi nhốt"],
+    ex: [ { en: "Captive animals often live longer than those in the wild.", vi: "Động vật nuôi nhốt thường sống lâu hơn động vật ngoài tự nhiên." },
+          { en: "The soldiers were held captive for three months.", vi: "Những người lính bị giam giữ suốt ba tháng." } ],
+    syn: ["caged", "confined", "imprisoned"],
+    note: "<b>captive</b> là tính từ (đứng trước danh từ hoặc sau be/hold/keep); <b>captivity</b> là danh từ (tình trạng bị nuôi nhốt)." },
+
+  { w: "captivity", pos: "n", ipa: "/kæpˈtɪvəti/", vi: "sự giam cầm, tình trạng bị nuôi nhốt",
+    def: "the state of being kept somewhere and not being free to leave",
+    usage: ["<b>in captivity</b> – trong điều kiện nuôi nhốt", "<b>be born / bred in captivity</b> – được sinh ra / nhân giống trong điều kiện nuôi nhốt", "<b>release sth from captivity</b> – thả ra khỏi nơi nuôi nhốt"],
+    ex: [ { en: "Pandas rarely breed in captivity.", vi: "Gấu trúc hiếm khi sinh sản trong điều kiện nuôi nhốt." },
+          { en: "The bird was born in captivity and could not survive in the wild.", vi: "Con chim được sinh ra trong điều kiện nuôi nhốt nên không thể sống sót ngoài tự nhiên." } ],
+    syn: ["confinement", "imprisonment", "detention"],
+    note: "Cặp đối lập hay gặp: <b>in captivity</b> ↔ <b>in the wild</b>." },
+
+  { w: "counterpart", pos: "n", ipa: "/ˈkaʊntəpɑːt/", vi: "người / vật tương ứng, người đồng cấp",
+    def: "a person or thing with the same position or function as another in a different place or situation",
+    usage: ["<b>sb's counterpart (in + nơi)</b> – người đồng cấp của ai", "<b>wild / captive counterparts</b> – con vật tương ứng ngoài tự nhiên / bị nuôi nhốt", "<b>male / female counterparts</b> – nam / nữ tương ứng"],
+    ex: [ { en: "The Vietnamese minister met his Japanese counterpart in Tokyo.", vi: "Bộ trưởng Việt Nam đã gặp người đồng cấp Nhật Bản tại Tokyo." },
+          { en: "Captive tigers are often less active than their wild counterparts.", vi: "Hổ nuôi nhốt thường kém năng động hơn hổ ngoài tự nhiên." } ],
+    syn: ["equivalent", "opposite number", "peer"],
+    note: "Rất hay dùng trong IELTS Writing khi so sánh hai nhóm: <i>...than their wild counterparts</i>." },
+
+  { w: "aid", pos: "v", ipa: "/eɪd/", vi: "giúp đỡ, hỗ trợ",
+    def: "to help someone or make something easier to do or happen",
+    usage: ["<b>aid sb in (doing) sth</b> – hỗ trợ ai làm gì", "<b>aid recovery / digestion</b> – hỗ trợ hồi phục / tiêu hóa", "<b>be aided by sth</b> – được hỗ trợ bởi..."],
+    ex: [ { en: "Vitamin C may aid recovery from illness.", vi: "Vitamin C có thể hỗ trợ hồi phục sau khi ốm." },
+          { en: "New technology has aided scientists in tracking endangered species.", vi: "Công nghệ mới đã giúp các nhà khoa học theo dõi các loài nguy cấp." } ],
+    syn: ["help", "assist", "facilitate"],
+    note: "Trang trọng hơn <b>help</b>. Danh từ <b>aid</b> = viện trợ, sự trợ giúp (<i>foreign aid, first aid</i>)." },
+
+  { w: "conservation", pos: "n", ipa: "/ˌkɒnsəˈveɪʃn/", vi: "sự bảo tồn, sự bảo vệ (thiên nhiên)",
+    def: "the protection of the natural environment, plants and animals",
+    usage: ["<b>wildlife / marine conservation</b> – bảo tồn động vật hoang dã / biển", "<b>conservation efforts / programmes</b> – nỗ lực / chương trình bảo tồn", "<b>energy conservation</b> – tiết kiệm năng lượng"],
+    ex: [ { en: "Conservation efforts have saved the giant panda from extinction.", vi: "Những nỗ lực bảo tồn đã cứu gấu trúc khổng lồ khỏi tuyệt chủng." },
+          { en: "The government has invested heavily in marine conservation.", vi: "Chính phủ đã đầu tư mạnh vào bảo tồn biển." } ],
+    syn: ["preservation", "protection", "safeguarding"],
+    note: "Động từ: <b>conserve</b>. Người làm công tác bảo tồn: <b>conservationist</b>." },
+
+  { w: "colossal", pos: "adj", ipa: "/kəˈlɒsl/", vi: "khổng lồ, to lớn",
+    def: "extremely large",
+    usage: ["<b>a colossal amount / sum</b> – một lượng / khoản khổng lồ", "<b>a colossal waste of money</b> – sự lãng phí khủng khiếp", "<b>a colossal statue</b> – bức tượng khổng lồ"],
+    ex: [ { en: "Blue whales are colossal creatures that can reach 30 metres in length.", vi: "Cá voi xanh là sinh vật khổng lồ có thể dài tới 30 mét." },
+          { en: "Building the dam cost a colossal amount of money.", vi: "Việc xây con đập tốn một khoản tiền khổng lồ." } ],
+    syn: ["enormous", "gigantic", "massive"],
+    note: "Mạnh hơn <i>big / large</i> – dùng thay thế để nâng điểm Lexical Resource." },
+
+  { w: "extinct", pos: "adj", ipa: "/ɪkˈstɪŋkt/", vi: "tuyệt chủng; (núi lửa) đã tắt",
+    def: "no longer existing",
+    usage: ["<b>become / go extinct</b> – bị tuyệt chủng", "<b>an extinct species</b> – loài đã tuyệt chủng", "<b>an extinct volcano</b> – núi lửa đã tắt"],
+    ex: [ { en: "The dodo became extinct in the 17th century.", vi: "Chim dodo đã tuyệt chủng vào thế kỷ 17." },
+          { en: "Many species could go extinct if forests keep disappearing.", vi: "Nhiều loài có thể tuyệt chủng nếu rừng tiếp tục biến mất." } ],
+    syn: ["vanished", "died out", "lost"],
+    note: "<b>extinct</b> (adj) ≠ <b>extinction</b> (n). Nói <i>become extinct</i>, không nói <i>become extinction</i>." },
+
+  { w: "extinction", pos: "n", ipa: "/ɪkˈstɪŋkʃn/", vi: "sự tuyệt chủng",
+    def: "the situation in which a type of plant or animal stops existing",
+    usage: ["<b>on the brink / verge of extinction</b> – bên bờ tuyệt chủng", "<b>face extinction</b> – đối mặt nguy cơ tuyệt chủng", "<b>mass extinction</b> – tuyệt chủng hàng loạt"],
+    ex: [ { en: "The Javan rhino is on the brink of extinction.", vi: "Tê giác Java đang bên bờ tuyệt chủng." },
+          { en: "Climate change could drive thousands of species to extinction.", vi: "Biến đổi khí hậu có thể đẩy hàng nghìn loài đến tuyệt chủng." } ],
+    syn: ["dying out", "disappearance", "annihilation"],
+    note: "Từ khóa rất hay gặp trong IELTS Reading / Writing chủ đề động vật và môi trường." },
+
+  { w: "starvation", pos: "n", ipa: "/stɑːˈveɪʃn/", vi: "sự chết đói, tình trạng đói",
+    def: "suffering or death caused by having no food",
+    usage: ["<b>die of / from starvation</b> – chết vì đói", "<b>face starvation</b> – đối mặt với nạn đói", "<b>on the verge of starvation</b> – sắp chết đói"],
+    ex: [ { en: "Thousands of animals died of starvation during the long drought.", vi: "Hàng nghìn con vật chết đói trong đợt hạn hán kéo dài." },
+          { en: "Millions of people still face starvation every year.", vi: "Hằng năm vẫn có hàng triệu người đối mặt với nạn đói." } ],
+    syn: ["hunger", "famine", "malnutrition"],
+    note: "Động từ: <b>starve</b>. <b>famine</b> = nạn đói (cả một vùng); <b>starvation</b> = tình trạng thiếu ăn đến kiệt sức / chết." },
+
+  { w: "threaten", pos: "v", ipa: "/ˈθretn/", vi: "đe dọa",
+    def: "to be likely to harm or destroy something; or to say that you will harm someone",
+    usage: ["<b>threaten sth</b> – đe dọa cái gì", "<b>threaten to do sth</b> – dọa sẽ làm gì", "<b>be threatened with extinction</b> – bị đe dọa tuyệt chủng"],
+    ex: [ { en: "Pollution threatens the survival of many marine species.", vi: "Ô nhiễm đe dọa sự sống còn của nhiều loài sinh vật biển." },
+          { en: "Rising sea levels threaten coastal cities around the world.", vi: "Mực nước biển dâng đe dọa các thành phố ven biển trên khắp thế giới." } ],
+    syn: ["endanger", "menace", "jeopardise"],
+    note: "Tính từ <b>threatened</b>: <i>threatened species</i> = loài bị đe dọa. Danh từ: <b>threat</b>." },
+
+  { w: "threat", pos: "n", ipa: "/θret/", vi: "mối đe dọa",
+    def: "something or someone likely to cause damage or danger",
+    usage: ["<b>a threat to sb/sth</b> – mối đe dọa đối với...", "<b>pose a threat</b> – gây ra mối đe dọa", "<b>under threat</b> – đang bị đe dọa"],
+    ex: [ { en: "Habitat loss is the biggest threat to wildlife.", vi: "Mất môi trường sống là mối đe dọa lớn nhất đối với động vật hoang dã." },
+          { en: "Plastic waste poses a serious threat to sea turtles.", vi: "Rác thải nhựa gây ra mối đe dọa nghiêm trọng cho rùa biển." } ],
+    syn: ["danger", "menace", "risk"],
+    note: "Collocation đắt giá trong IELTS: <b>pose a threat to</b> = gây ra mối đe dọa cho." },
+
+  { w: "breeding", pos: "n", ipa: "/ˈbriːdɪŋ/", vi: "sự sinh sản; sự nhân giống",
+    def: "the reproduction of animals, or the keeping of animals in order to produce young",
+    usage: ["<b>breeding season</b> – mùa sinh sản", "<b>captive breeding programme</b> – chương trình nhân giống trong điều kiện nuôi nhốt", "<b>breeding ground</b> – bãi / nơi sinh sản"],
+    ex: [ { en: "Penguins return to the same place every breeding season.", vi: "Chim cánh cụt quay về cùng một nơi vào mỗi mùa sinh sản." },
+          { en: "Captive breeding programmes have helped save several species.", vi: "Các chương trình nhân giống nuôi nhốt đã giúp cứu một số loài." } ],
+    syn: ["reproduction", "rearing", "propagation"],
+    note: "Động từ: <b>breed – bred – bred</b>. Danh từ <b>breed</b> = giống loài (<i>a breed of dog</i>)." },
+
+  { w: "fox", pos: "n", ipa: "/fɒks/", vi: "con cáo",
+    def: "a wild animal of the dog family with reddish-brown fur, a pointed face and a thick tail",
+    usage: ["<b>a red / arctic fox</b> – cáo đỏ / cáo Bắc Cực", "<b>fox cub</b> – cáo con", "<b>as cunning as a fox</b> – ranh mãnh như cáo"],
+    ex: [ { en: "Foxes often hunt rabbits and mice at night.", vi: "Cáo thường săn thỏ và chuột vào ban đêm." },
+          { en: "The arctic fox's fur turns white in winter.", vi: "Bộ lông của cáo Bắc Cực chuyển sang màu trắng vào mùa đông." } ],
+    syn: ["vixen (cáo cái)", "cub (cáo con)", "canine"],
+    note: "Số nhiều: <b>foxes</b>. Cáo cái gọi là <b>vixen</b>." },
+
+  { w: "pigeon", pos: "n", ipa: "/ˈpɪdʒɪn/", vi: "chim bồ câu",
+    def: "a grey bird often seen in towns, sometimes trained to carry messages",
+    usage: ["<b>homing / carrier pigeon</b> – bồ câu đưa thư", "<b>feed the pigeons</b> – cho chim bồ câu ăn", "<b>passenger pigeon</b> – bồ câu viễn khách (đã tuyệt chủng)"],
+    ex: [ { en: "Tourists love feeding the pigeons in the city square.", vi: "Du khách thích cho chim bồ câu ăn ở quảng trường thành phố." },
+          { en: "Homing pigeons were used to carry messages during the war.", vi: "Bồ câu đưa thư từng được dùng để chuyển tin trong chiến tranh." } ],
+    syn: ["dove", "rock dove", "homing pigeon"],
+    note: "Bồ câu viễn khách (<i>passenger pigeon</i>) tuyệt chủng năm 1914 – ví dụ quen thuộc trong IELTS Reading." },
+
+  { w: "specimen", pos: "n", ipa: "/ˈspesɪmən/", vi: "mẫu vật, mẫu (xét nghiệm)",
+    def: "a single example of an animal, plant or object, used for scientific study or display",
+    usage: ["<b>a museum specimen</b> – mẫu vật bảo tàng", "<b>collect specimens</b> – thu thập mẫu vật", "<b>a blood specimen</b> – mẫu máu"],
+    ex: [ { en: "The museum has over 10,000 insect specimens.", vi: "Bảo tàng có hơn 10.000 mẫu vật côn trùng." },
+          { en: "Scientists collected rock specimens from the moon.", vi: "Các nhà khoa học đã thu thập mẫu đá từ Mặt Trăng." } ],
+    syn: ["sample", "example", "model"],
+    note: "Số nhiều: <b>specimens</b>. Nhấn âm đầu: /ˈspes-/." },
+
+  { w: "on display", pos: "phr", ipa: "/ɒn dɪˈspleɪ/", vi: "được trưng bày",
+    def: "placed somewhere so that people can see it",
+    usage: ["<b>be on display</b> – đang được trưng bày", "<b>put sth on display</b> – đem cái gì ra trưng bày", "<b>go on display</b> – bắt đầu được trưng bày"],
+    ex: [ { en: "The dinosaur skeleton is on display in the main hall.", vi: "Bộ xương khủng long đang được trưng bày ở sảnh chính." },
+          { en: "Over 200 paintings will go on display next month.", vi: "Hơn 200 bức tranh sẽ được trưng bày vào tháng tới." } ],
+    syn: ["exhibited", "on show", "on view"],
+    note: "Rất hữu ích khi tả bảo tàng hoặc triển lãm trong IELTS Speaking Part 2." },
+
+  { w: "flesh", pos: "n", ipa: "/fleʃ/", vi: "thịt (người, động vật); cùi, thịt quả",
+    def: "the soft part of the body of a person or animal between the skin and the bones; the soft part of a fruit",
+    usage: ["<b>tear / eat flesh</b> – xé / ăn thịt", "<b>the flesh of a fruit</b> – thịt quả", "<b>in the flesh</b> – tận mắt, trực tiếp"],
+    ex: [ { en: "Lions use their sharp teeth to tear flesh.", vi: "Sư tử dùng hàm răng sắc nhọn để xé thịt." },
+          { en: "The flesh of a ripe mango is sweet and juicy.", vi: "Thịt xoài chín ngọt và mọng nước." } ],
+    syn: ["meat", "tissue", "pulp"],
+    note: "Danh từ không đếm được. Thành ngữ: <i>see sb in the flesh</i> = gặp ai tận mắt." },
+
+  { w: "absorb", pos: "v", ipa: "/əbˈzɔːb/", vi: "hấp thụ; tiếp thu",
+    def: "to take in a liquid, gas, heat, etc.; or to take in and understand information",
+    usage: ["<b>absorb water / heat / carbon dioxide</b> – hấp thụ nước / nhiệt / CO2", "<b>absorb information</b> – tiếp thu thông tin", "<b>be absorbed in sth</b> – mải mê, say mê"],
+    ex: [ { en: "Trees absorb carbon dioxide from the atmosphere.", vi: "Cây xanh hấp thụ khí CO2 từ bầu khí quyển." },
+          { en: "Children absorb new languages very quickly.", vi: "Trẻ em tiếp thu ngôn ngữ mới rất nhanh." } ],
+    syn: ["soak up", "take in", "assimilate"],
+    note: "Danh từ: <b>absorption</b>." },
+
+  { w: "appreciation", pos: "n", ipa: "/əˌpriːʃiˈeɪʃn/", vi: "sự trân trọng, sự đánh giá cao; lòng biết ơn",
+    def: "recognition and enjoyment of the value of something; or a feeling of being grateful",
+    usage: ["<b>appreciation of / for sth</b> – sự trân trọng đối với...", "<b>show / express appreciation</b> – bày tỏ lòng biết ơn", "<b>in appreciation of</b> – để tỏ lòng biết ơn về..."],
+    ex: [ { en: "Visiting zoos can give children a greater appreciation of wildlife.", vi: "Tham quan vườn thú có thể giúp trẻ em trân trọng thế giới hoang dã hơn." },
+          { en: "She expressed her appreciation for their help.", vi: "Cô ấy bày tỏ lòng biết ơn về sự giúp đỡ của họ." } ],
+    syn: ["recognition", "gratitude", "admiration"],
+    note: "Động từ: <b>appreciate</b>. Ý hay cho bài luận về vườn thú: zoos raise public appreciation of wildlife." },
+
+  { w: "sophisticated", pos: "adj", ipa: "/səˈfɪstɪkeɪtɪd/", vi: "tinh vi, phức tạp; sành điệu",
+    def: "clever and complicated in the way it works; or having a lot of experience and knowledge",
+    usage: ["<b>sophisticated technology / equipment</b> – công nghệ / thiết bị tinh vi", "<b>a sophisticated system</b> – một hệ thống phức tạp", "<b>sophisticated taste</b> – gu tinh tế"],
+    ex: [ { en: "Scientists use sophisticated equipment to track animal movements.", vi: "Các nhà khoa học dùng thiết bị tinh vi để theo dõi sự di chuyển của động vật." },
+          { en: "Dolphins have a sophisticated system of communication.", vi: "Cá heo có một hệ thống giao tiếp phức tạp." } ],
+    syn: ["advanced", "complex", "refined"],
+    note: "Danh từ: <b>sophistication</b>." },
+
+  { w: "destruction", pos: "n", ipa: "/dɪˈstrʌkʃn/", vi: "sự phá hủy, sự tàn phá",
+    def: "the act of destroying something, or the state of being destroyed",
+    usage: ["<b>habitat destruction</b> – sự phá hủy môi trường sống", "<b>the destruction of sth</b> – sự tàn phá cái gì", "<b>cause widespread destruction</b> – gây tàn phá trên diện rộng"],
+    ex: [ { en: "Habitat destruction is the main cause of species decline.", vi: "Phá hủy môi trường sống là nguyên nhân chính khiến các loài suy giảm." },
+          { en: "The storm caused widespread destruction along the coast.", vi: "Cơn bão gây tàn phá trên diện rộng dọc bờ biển." } ],
+    syn: ["devastation", "demolition", "ruin"],
+    note: "Động từ: <b>destroy</b>. Tính từ: <b>destructive</b>." },
+
+  { w: "ongoing", pos: "adj", ipa: "/ˈɒnɡəʊɪŋ/", vi: "đang diễn ra, liên tục",
+    def: "continuing to exist or develop; still in progress",
+    usage: ["<b>ongoing research / debate</b> – nghiên cứu / tranh luận đang diễn ra", "<b>an ongoing problem</b> – một vấn đề dai dẳng", "<b>an ongoing process</b> – một quá trình liên tục"],
+    ex: [ { en: "There is an ongoing debate about whether zoos should exist.", vi: "Đang có một cuộc tranh luận về việc có nên tồn tại vườn thú hay không." },
+          { en: "Ongoing research aims to protect the remaining tigers.", vi: "Nghiên cứu đang được tiến hành nhằm bảo vệ số hổ còn lại." } ],
+    syn: ["continuing", "current", "in progress"],
+    note: "Thường đứng trước danh từ: <i>an ongoing issue</i>." },
+
+  { w: "environmentally conscious", pos: "adj", ipa: "/ɪnˌvaɪrənˈmentəli ˈkɒnʃəs/", vi: "có ý thức bảo vệ môi trường",
+    def: "aware of environmental problems and trying to act in a way that protects the environment",
+    usage: ["<b>environmentally conscious consumers</b> – người tiêu dùng có ý thức môi trường", "<b>become more environmentally conscious</b> – trở nên có ý thức môi trường hơn", "<b>an environmentally conscious lifestyle</b> – lối sống xanh"],
+    ex: [ { en: "Environmentally conscious consumers are choosing products with less packaging.", vi: "Người tiêu dùng có ý thức môi trường đang chọn các sản phẩm ít bao bì hơn." },
+          { en: "Young people today are more environmentally conscious than previous generations.", vi: "Giới trẻ ngày nay có ý thức bảo vệ môi trường hơn các thế hệ trước." } ],
+    syn: ["eco-conscious", "green", "environmentally aware"],
+    note: "Phân biệt: <b>environmentally conscious</b> dùng cho người; <b>environmentally friendly</b> dùng cho sản phẩm / hoạt động." }
+];
+const MAP = {};
+W.forEach((x, i) => { x.i = i; MAP[x.w] = x; });
+
+const fillItems = [
+  { s: "Many elderly people take a vitamin D ______ during the winter months.", a: "supplement", o: ["supplement", "specimen", "parasite", "threat"], vi: "Nhiều người cao tuổi uống viên bổ sung vitamin D vào những tháng mùa đông." },
+  { s: "The tapeworm is a ______ that lives inside the intestines of its host.", a: "parasite", o: ["parasite", "predator", "specimen", "supplement"], vi: "Sán dây là sinh vật ký sinh sống trong ruột của vật chủ." },
+  { s: "Pandas rarely breed in ______, which makes them difficult to save.", a: "captivity", o: ["captivity", "captive", "conservation", "destruction"], vi: "Gấu trúc hiếm khi sinh sản trong điều kiện nuôi nhốt, khiến việc cứu chúng trở nên khó khăn." },
+  { s: "A ______ amount of plastic ends up in the ocean every year.", a: "colossal", o: ["colossal", "ongoing", "captive", "sophisticated"], vi: "Một lượng nhựa khổng lồ đổ ra đại dương mỗi năm." },
+  { s: "Fewer than 80 Javan rhinos remain, so the species is on the brink of ______.", a: "extinction", o: ["extinction", "extinct", "breeding", "appreciation"], vi: "Chỉ còn chưa đến 80 con tê giác Java, nên loài này đang bên bờ tuyệt chủng." },
+  { s: "Rising sea levels ______ many low-lying coastal cities.", a: "threaten", o: ["threaten", "threat", "absorb", "aid"], vi: "Mực nước biển dâng đe dọa nhiều thành phố ven biển vùng trũng." },
+  { s: "Plastic pollution poses a serious ______ to sea turtles.", a: "threat", o: ["threat", "threaten", "flesh", "breeding"], vi: "Ô nhiễm nhựa gây ra mối đe dọa nghiêm trọng cho rùa biển." },
+  { s: "Forests ______ huge amounts of carbon dioxide from the air.", a: "absorb", o: ["absorb", "aid", "threaten", "conservation"], vi: "Rừng hấp thụ một lượng lớn khí CO2 từ không khí." },
+  { s: "The museum's oldest dinosaur skeleton is now ______ in the main hall.", a: "on display", o: ["on display", "captive", "ongoing", "extinct"], vi: "Bộ xương khủng long cổ nhất của bảo tàng hiện đang được trưng bày ở sảnh chính." },
+  { s: "Scientists use ______ GPS collars to track the movements of wolves.", a: "sophisticated", o: ["sophisticated", "colossal", "captive", "extinct"], vi: "Các nhà khoa học dùng vòng cổ GPS tinh vi để theo dõi sự di chuyển của sói." },
+  { s: "Habitat ______ caused by logging is pushing orangutans towards extinction.", a: "destruction", o: ["destruction", "conservation", "appreciation", "captivity"], vi: "Việc phá hủy môi trường sống do khai thác gỗ đang đẩy đười ươi tới bờ tuyệt chủng." },
+  { s: "More and more ______ shoppers now bring reusable bags to the supermarket.", a: "environmentally conscious", o: ["environmentally conscious", "extinct", "captive", "colossal"], vi: "Ngày càng nhiều người mua sắm có ý thức môi trường mang túi tái sử dụng đến siêu thị." }
+];
+
+const matchItems = [
+  { w: "parasite", d: "A plant or animal that lives on or inside another and feeds on it" },
+  { w: "captive", d: "Kept in a place, such as a zoo, and not free to leave" },
+  { w: "conservation", d: "The protection of nature, plants and animals" },
+  { w: "colossal", d: "Extremely large" },
+  { w: "starvation", d: "Suffering or death caused by having no food" },
+  { w: "specimen", d: "An example of an animal, plant or object kept for study or display" },
+  { w: "flesh", d: "The soft part of a body between the skin and the bones" },
+  { w: "appreciation", d: "Recognition of the value or good qualities of something" },
+  { w: "ongoing", d: "Still continuing or in progress" },
+  { w: "aid", d: "To help someone or make something easier" }
+];
+
+const compSets = [
+  [ // Set 1
+    { w: "supplement", s: "The doctor advised her to take an iron ______ every day.", vi: "Bác sĩ khuyên cô ấy uống viên bổ sung sắt mỗi ngày." },
+    { w: "predator", s: "With no natural ______ on the island, the rabbit population exploded.", vi: "Không có kẻ thù tự nhiên trên đảo, số lượng thỏ tăng vọt." },
+    { w: "parasite", s: "A flea is a small ______ that lives on dogs and cats.", vi: "Bọ chét là loài ký sinh nhỏ sống trên chó và mèo." },
+    { w: "captive", s: "Many zoos keep ______ dolphins in small concrete pools.", vi: "Nhiều vườn thú nuôi nhốt cá heo trong những bể bê tông nhỏ." },
+    { w: "captivity", s: "The rare bird was born in ______ and later released into the wild.", vi: "Con chim quý hiếm được sinh ra trong điều kiện nuôi nhốt và sau đó được thả về tự nhiên." },
+    { w: "counterpart", s: "A captive tiger is usually less active than its wild ______.", vi: "Một con hổ nuôi nhốt thường kém năng động hơn hổ ngoài tự nhiên." },
+    { w: "aid", s: "Drones can ______ rangers in the fight against poachers.", vi: "Máy bay không người lái có thể hỗ trợ kiểm lâm trong cuộc chiến chống săn trộm." },
+    { w: "conservation", s: "The WWF is one of the world's largest wildlife ______ organisations.", vi: "WWF là một trong những tổ chức bảo tồn động vật hoang dã lớn nhất thế giới." },
+    { w: "colossal", s: "The blue whale is a ______ animal, larger than any dinosaur.", vi: "Cá voi xanh là loài vật khổng lồ, lớn hơn bất kỳ loài khủng long nào." },
+    { w: "extinct", s: "The woolly mammoth became ______ around 4,000 years ago.", vi: "Voi ma mút lông xoăn đã tuyệt chủng khoảng 4.000 năm trước." }
+  ],
+  [ // Set 2
+    { w: "extinction", s: "The sudden ______ of the dinosaurs was probably caused by an asteroid.", vi: "Sự tuyệt chủng đột ngột của khủng long có lẽ do một tiểu hành tinh gây ra." },
+    { w: "starvation", s: "During the harsh winter, many deer died of ______.", vi: "Trong mùa đông khắc nghiệt, nhiều con hươu đã chết đói." },
+    { w: "threaten", s: "Illegal hunting continues to ______ the survival of African elephants.", vi: "Săn bắt trái phép tiếp tục đe dọa sự sống còn của voi châu Phi." },
+    { w: "threat", s: "Climate change is the greatest ______ facing coral reefs today.", vi: "Biến đổi khí hậu là mối đe dọa lớn nhất mà các rạn san hô đang đối mặt hiện nay." },
+    { w: "breeding", s: "Salmon swim upstream to reach their ______ grounds.", vi: "Cá hồi bơi ngược dòng để đến bãi sinh sản." },
+    { w: "fox", s: "The ______ crept into the farm at night and stole a chicken.", vi: "Con cáo lẻn vào trang trại ban đêm và bắt trộm một con gà." },
+    { w: "pigeon", s: "A homing ______ can find its way back from hundreds of kilometres away.", vi: "Bồ câu đưa thư có thể tìm đường về từ cách xa hàng trăm ki-lô-mét." },
+    { w: "specimen", s: "The museum keeps a rare ______ of the extinct Tasmanian tiger.", vi: "Bảo tàng lưu giữ một mẫu vật hiếm của loài hổ Tasmania đã tuyệt chủng." },
+    { w: "on display", s: "The ancient coins are ______ in a glass case near the entrance.", vi: "Những đồng xu cổ được trưng bày trong tủ kính gần lối vào." },
+    { w: "flesh", s: "Vultures feed on the ______ of dead animals.", vi: "Kền kền ăn thịt xác động vật chết." }
+  ],
+  [ // Set 3 – Environment
+    { w: "absorb", s: "Plants ______ water and nutrients through their roots.", vi: "Thực vật hấp thụ nước và chất dinh dưỡng qua rễ." },
+    { w: "appreciation", s: "Nature documentaries help viewers develop a deeper ______ of wildlife.", vi: "Phim tài liệu thiên nhiên giúp người xem trân trọng thế giới hoang dã sâu sắc hơn." },
+    { w: "sophisticated", s: "Bats use a ______ system of echolocation to find insects in the dark.", vi: "Dơi sử dụng hệ thống định vị bằng tiếng vang tinh vi để tìm côn trùng trong bóng tối." },
+    { w: "destruction", s: "The ______ of rainforests is driving many species towards extinction.", vi: "Sự tàn phá rừng mưa nhiệt đới đang đẩy nhiều loài tới bờ tuyệt chủng." },
+    { w: "ongoing", s: "There is an ______ debate about whether zoos do more harm than good.", vi: "Đang có một cuộc tranh luận về việc vườn thú gây hại nhiều hơn hay mang lại lợi ích nhiều hơn." },
+    { w: "environmentally conscious", s: "Many ______ travellers now avoid single-use plastics.", vi: "Nhiều du khách có ý thức bảo vệ môi trường hiện tránh dùng nhựa dùng một lần." },
+    { w: "conservation", s: "Thanks to ______ efforts, the number of mountain gorillas is rising.", vi: "Nhờ những nỗ lực bảo tồn, số lượng khỉ đột núi đang tăng lên." },
+    { w: "threat", s: "Invasive species pose a serious ______ to native wildlife.", vi: "Các loài xâm lấn gây ra mối đe dọa nghiêm trọng cho động vật hoang dã bản địa." },
+    { w: "extinct", s: "The passenger pigeon went ______ in 1914.", vi: "Bồ câu viễn khách đã tuyệt chủng vào năm 1914." },
+    { w: "captivity", s: "Some wild animals become stressed when they are kept in ______.", vi: "Một số động vật hoang dã trở nên căng thẳng khi bị nuôi nhốt." }
+  ],
+  [ // Set 4 – Zoos & wildlife (IELTS)
+    { w: "predator", s: "Foxes are the main ______ of rabbits in the countryside.", vi: "Cáo là kẻ săn mồi chính của thỏ ở vùng nông thôn." },
+    { w: "captive", s: "Critics argue that ______ animals suffer from boredom and stress.", vi: "Những người phản đối cho rằng động vật bị nuôi nhốt phải chịu sự buồn chán và căng thẳng." },
+    { w: "counterpart", s: "The British minister discussed climate policy with her French ______.", vi: "Bộ trưởng Anh đã thảo luận chính sách khí hậu với người đồng cấp Pháp." },
+    { w: "aid", s: "Fresh air and gentle exercise can ______ recovery after an illness.", vi: "Không khí trong lành và vận động nhẹ có thể hỗ trợ hồi phục sau khi ốm." },
+    { w: "colossal", s: "Cleaning up the oil spill will cost a ______ sum of money.", vi: "Việc làm sạch vụ tràn dầu sẽ tốn một khoản tiền khổng lồ." },
+    { w: "starvation", s: "Many stray dogs in the city suffer from disease and ______.", vi: "Nhiều chó hoang trong thành phố phải chịu bệnh tật và đói khát." },
+    { w: "threaten", s: "Wildfires ______ the homes of thousands of koalas every summer.", vi: "Cháy rừng đe dọa nơi sống của hàng nghìn con gấu koala mỗi mùa hè." },
+    { w: "breeding", s: "Zoos play an important role through captive ______ programmes.", vi: "Vườn thú đóng vai trò quan trọng thông qua các chương trình nhân giống trong điều kiện nuôi nhốt." },
+    { w: "extinction", s: "Mass ______ events have wiped out most species that ever lived on Earth.", vi: "Các sự kiện tuyệt chủng hàng loạt đã xóa sổ hầu hết các loài từng sống trên Trái Đất." },
+    { w: "supplement", s: "Zookeepers add a calcium ______ to the reptiles' food.", vi: "Nhân viên vườn thú thêm chất bổ sung canxi vào thức ăn cho bò sát." }
+  ]
+];
+
+// ======================== HELPERS ========================
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
+  return arr;
+}
+let audioCtx = null;
+function playSound(ok) {
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.type = ok ? 'sine' : 'triangle';
+    osc.frequency.value = ok ? 880 : 300;
+    const now = audioCtx.currentTime;
+    gain.gain.setValueAtTime(ok ? 0.18 : 0.14, now);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+    osc.start(now); osc.stop(now + 0.36);
+  } catch (e) {}
+}
+function speak(text) {
+  if (!('speechSynthesis' in window)) return;
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-GB'; u.rate = 0.9;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+function miniInfo(x) {
+  return `<b>${x.w}</b> <span class="pos">${x.pos}</span> ${x.ipa} · ${x.vi} · <i>≈ ${x.syn.join(', ')}</i>`;
+}
+function head(title, desc, scoreText, withCheck) {
+  return `<div class="pane-head"><div><div class="pane-title">${title}</div><div class="pane-desc">${desc}</div></div>
+    <div class="actions"><span class="score" data-score>${scoreText}</span>
+    ${withCheck ? '<button class="btn primary" data-check><i class="fas fa-check"></i> Kiểm tra</button>' : ''}
+    <button class="btn" data-reset><i class="fas fa-redo"></i> Làm lại</button></div></div>`;
+}
+
+// ======================== LEARN ========================
+function buildLearn() {
+  return `<div class="pane-head"><div><div class="pane-title">Học từ vựng</div>
+      <div class="pane-desc">Nghĩa, IPA, cách dùng và ví dụ cho ${W.length} từ. Bấm biểu tượng loa để nghe phát âm.</div></div>
+      <input class="search" id="vocabSearch" placeholder="🔍 Tìm từ hoặc nghĩa tiếng Việt..."></div>
+    <div class="vocab-grid">${W.map(x => `
+      <div class="card" data-search="${(x.w + ' ' + x.vi).toLowerCase()}">
+        <div class="vc-head"><span class="vc-num">${String(x.i + 1).padStart(2, '0')}</span><span class="vc-word">${x.w}</span><span class="pos">${x.pos}</span>
+          <span class="vc-ipa">${x.ipa}</span><button class="say" data-say="w${x.i}" title="Nghe phát âm"><i class="fas fa-volume-up"></i></button></div>
+        <div class="vc-vi">${x.vi}</div>
+        <div class="vc-def">${x.def}</div>
+        <div class="vc-label">Cách dùng</div>
+        <ul class="vc-usage">${x.usage.map(u => `<li>${u}</li>`).join('')}</ul>
+        <div class="vc-label">Ví dụ</div>
+        ${x.ex.map((e, j) => `<div class="vc-ex">${e.en}<button class="say small" data-say="e${x.i}-${j}" title="Nghe câu"><i class="fas fa-volume-up"></i></button><div class="vc-ex-vi">${e.vi}</div></div>`).join('')}
+        <div class="vc-syn">Đồng nghĩa: ${x.syn.map(s => `<span>${s}</span>`).join('')}</div>
+        ${x.note ? `<div class="vc-note">💡 ${x.note}</div>` : ''}
+      </div>`).join('')}</div>`;
+}
+function initLearn(pane) {
+  const input = pane.querySelector('#vocabSearch');
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    pane.querySelectorAll('.card').forEach(c => { c.style.display = c.dataset.search.includes(q) ? '' : 'none'; });
+  });
+}
+
+// ======================== MCQ (shared) ========================
+const KEYS = ['A', 'B', 'C', 'D'];
+function optsHtml(list) {
+  return `<div class="opts">${list.map((o, i) => `<button class="opt" data-o="${o.v}"><span class="key">${KEYS[i]}</span><span>${o.t}</span></button>`).join('')}</div>`;
+}
+function initMcq(pane, total, feedback) {
+  let score = 0, done = 0;
+  const scoreEl = pane.querySelector('[data-score]');
+  pane.querySelectorAll('.q').forEach(q => {
+    const btns = q.querySelectorAll('.opt');
+    btns.forEach(btn => btn.addEventListener('click', () => {
+      if (q.classList.contains('done')) return;
+      q.classList.add('done');
+      const ok = btn.dataset.o === q.dataset.ans;
+      btn.classList.add(ok ? 'right' : 'wrong');
+      if (!ok) btns.forEach(b => { if (b.dataset.o === q.dataset.ans) b.classList.add('right'); });
+      done++; if (ok) score++;
+      scoreEl.textContent = `Đúng ${score}/${total}` + (done === total ? ' 🎉' : '');
+      playSound(ok);
+      const fb = document.createElement('div');
+      fb.className = 'fb ' + (ok ? 'ok' : 'no');
+      fb.innerHTML = feedback(q, ok);
+      q.appendChild(fb);
+    }));
+  });
+}
+
+// 1) Definitions
+function buildMcqDef() {
+  const order = shuffle(W.map(x => x.i));
+  return head('Chọn nghĩa đúng', 'Chọn định nghĩa tiếng Anh đúng cho mỗi từ. Mỗi câu chỉ được chọn một lần.', `Đúng 0/${W.length}`) +
+    `<div class="q-list">` + order.map((wi, n) => {
+      const x = W[wi];
+      const others = shuffle(W.filter(y => y.i !== wi)).slice(0, 3).map(y => y.i);
+      const opts = shuffle([wi, ...others]).map(o => ({ v: o, t: W[o].def }));
+      return `<div class="q" data-ans="${wi}"><div class="q-text"><span class="q-num">${n + 1}.</span>${x.w} <span class="pos">${x.pos}</span></div>${optsHtml(opts)}</div>`;
+    }).join('') + `</div>`;
+}
+function fbDef(q, ok) {
+  const x = W[+q.dataset.ans];
+  return (ok ? '✅ Chính xác! ' : '❌ Chưa đúng. ') + miniInfo(x) + `<br>📝 ${x.ex[0].en} <i>(${x.ex[0].vi})</i>`;
+}
+
+// 2) Choose the word
+function buildMcqFill() {
+  return head('Chọn từ phù hợp', 'Chọn từ đúng để hoàn thành câu. Tất cả đáp án đều giữ nguyên dạng gốc, không cần chia.', `Đúng 0/${fillItems.length}`) +
+    `<div class="q-list">` + fillItems.map((it, k) => `<div class="q" data-ans="${it.a}" data-k="${k}">
+        <div class="q-text"><span class="q-num">${k + 1}.</span>${it.s.replace('______', '<span class="gap">&nbsp;</span>')}</div>
+        ${optsHtml(shuffle([...it.o]).map(o => ({ v: o, t: o })))}</div>`).join('') + `</div>`;
+}
+function fbFill(q, ok) {
+  const it = fillItems[+q.dataset.k];
+  const g = q.querySelector('.gap');
+  g.textContent = it.a; g.classList.add('filled');
+  return (ok ? '✅ Chính xác! ' : `❌ Đáp án đúng: <b>${it.a}</b>. `) + `${it.vi}<br>${miniInfo(MAP[it.a])}`;
+}
+
+// ======================== FILL-IN (shared) ========================
+const SLOT = '<button class="slot empty" type="button">…</button>';
+function bankHtml(words) {
+  return `<div class="bank"><div class="bank-label"><i class="fas fa-hand-pointer"></i> Từ cho sẵn — kéo thả vào ô trống</div><div class="chips">${words.map(w => `<button class="chip" type="button" data-w="${w}">${w}</button>`).join('')}</div></div>`;
+}
+function initFill(pane, explain) {
+  const items = [...pane.querySelectorAll('.item')];
+  const slots = items.map(it => it.querySelector('.slot'));
+  const chips = [...pane.querySelectorAll('.chip')];
+  const bank = pane.querySelector('.bank');
+  const scoreEl = pane.querySelector('[data-score]');
+  const checkBtn = pane.querySelector('[data-check]');
+  const total = items.length;
+  let checked = false, drag = null;
+
+  const chipOf = w => chips.find(c => c.dataset.w === w);
+  function progress() { scoreEl.textContent = `Đã điền ${slots.filter(s => s.dataset.w).length}/${total}`; }
+  function setSlot(s, w) {
+    if (w) { s.dataset.w = w; s.textContent = w; s.classList.remove('empty'); }
+    else { delete s.dataset.w; s.textContent = '…'; s.classList.add('empty'); }
+  }
+  function clear(s) {
+    const w = s.dataset.w; if (!w) return;
+    chipOf(w).classList.remove('used'); setSlot(s, null); progress();
+  }
+  function put(slot, w, from) {
+    if (slot === from) return;
+    const prev = slot.dataset.w;
+    if (from) setSlot(from, prev || null);          // kéo từ ô này sang ô khác → đổi chỗ
+    else { chipOf(w).classList.add('used'); if (prev) chipOf(prev).classList.remove('used'); }
+    setSlot(slot, w);
+    slot.classList.add('pop'); setTimeout(() => slot.classList.remove('pop'), 250);
+    progress();
+  }
+
+  // ---------- Pointer drag (chuột + cảm ứng) ----------
+  function startDrag(e, word, from, src) {
+    if (checked || e.button > 0) return;
+    e.preventDefault();
+    drag = { word, from, src, id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, moved: false, ghost: null, over: null, armUp: false, raf: 0 };
+    window.addEventListener('pointermove', onMove, { passive: false });
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onCancel);
+    window.addEventListener('touchmove', stopScroll, { passive: false });
+  }
+  function stopScroll(e) { if (drag) e.preventDefault(); }
+  function slotAt(x, y) {
+    if (checked) return null;
+    const el = document.elementFromPoint(x, y);
+    const slot = el && el.closest('.slot');
+    if (slot && pane.contains(slot)) return slot;
+    // dung sai: chấp nhận thả gần ô trống (trong 14px)
+    const pad = 14;
+    for (const s of slots) {
+      const r = s.getBoundingClientRect();
+      if (x >= r.left - pad && x <= r.right + pad && y >= r.top - pad && y <= r.bottom + pad) return s;
+    }
+    return null;
+  }
+  function hitTest() {
+    const tgt = slotAt(drag.x, drag.y);
+    if (drag.over !== tgt) {
+      if (drag.over) drag.over.classList.remove('over');
+      drag.over = tgt;
+      if (tgt) tgt.classList.add('over');
+    }
+  }
+  function loop(ts) {
+    if (!drag || !drag.moved) return;
+    const bankBottom = bank.getBoundingClientRect().bottom;
+    if (drag.y > bankBottom + 80) drag.armUp = true;
+    const edge = 50;
+    let dir = 0;
+    if (drag.y > window.innerHeight - edge) dir = 1;
+    else if (drag.armUp && drag.y > bankBottom - 6 && drag.y < bankBottom + edge) dir = -1;
+    if (dir) {
+      if (!drag.edgeSince) drag.edgeSince = ts;
+      // Đang trỏ vào ô trống → giữ yên 0,5 giây mới cuộn (để thả được vào ô sát mép)
+      const wait = drag.over ? 500 : 0;
+      if (ts - drag.edgeSince >= wait) {
+        const depth = dir > 0 ? drag.y - (window.innerHeight - edge) : bankBottom + edge - drag.y;
+        window.scrollBy(0, dir * Math.min(16, Math.ceil(depth / 3) + 3));
+        hitTest();
+      }
+    } else drag.edgeSince = 0;
+    drag.raf = requestAnimationFrame(loop);
+  }
+  function onMove(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    e.preventDefault();
+    drag.x = e.clientX; drag.y = e.clientY;
+    if (!drag.moved) {
+      if (Math.hypot(drag.x - drag.x0, drag.y - drag.y0) < 6) return;
+      drag.moved = true;
+      drag.ghost = document.createElement('div');
+      drag.ghost.className = 'ghost';
+      drag.ghost.textContent = drag.word;
+      document.body.appendChild(drag.ghost);
+      drag.src.classList.add('dragging');
+      document.body.classList.add('is-dragging');
+      drag.raf = requestAnimationFrame(loop);
+    }
+    drag.ghost.style.transform = `translate(${drag.x}px, ${drag.y}px) translate(-50%, -130%)`;
+    hitTest();
+  }
+  function end() {
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', onUp);
+    window.removeEventListener('pointercancel', onCancel);
+    window.removeEventListener('touchmove', stopScroll);
+    if (drag) {
+      cancelAnimationFrame(drag.raf);
+      if (drag.ghost) drag.ghost.remove();
+      if (drag.over) drag.over.classList.remove('over');
+      drag.src.classList.remove('dragging');
+    }
+    document.body.classList.remove('is-dragging');
+    drag = null;
+  }
+  function onUp(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (drag.moved) { drag.x = e.clientX; drag.y = e.clientY; hitTest(); }
+    const { word, from, moved, over } = drag;
+    if (!moved) { if (from) clear(from); }            // chạm vào ô đã điền → trả từ về hộp
+    else if (over) put(over, word, from);
+    else if (from) clear(from);                       // kéo từ đã điền ra ngoài → trả về hộp
+    end();
+  }
+  function onCancel() { end(); }
+
+  const blockTouch = el => el.addEventListener('touchstart', e => {
+    if (!checked && !el.classList.contains('used') && (el.classList.contains('chip') || el.dataset.w)) e.preventDefault();
+  }, { passive: false });
+  chips.forEach(blockTouch); slots.forEach(blockTouch);
+  chips.forEach(c => c.addEventListener('pointerdown', e => {
+    if (c.classList.contains('used')) return;
+    startDrag(e, c.dataset.w, null, c);
+  }));
+  slots.forEach(s => s.addEventListener('pointerdown', e => {
+    if (!s.dataset.w) return;
+    startDrag(e, s.dataset.w, s, s);
+  }));
+
+  checkBtn.addEventListener('click', () => {
+    if (checked) return;
+    checked = true;
+    pane.classList.add('checked');
+    let sc = 0;
+    items.forEach((it, i) => {
+      const s = slots[i];
+      if (s.dataset.w === it.dataset.exp) { sc++; s.classList.add('right'); }
+      else {
+        s.classList.add('wrong');
+        if (!s.dataset.w) { s.textContent = '(trống)'; s.classList.remove('empty'); }
+        s.insertAdjacentHTML('afterend', `<span class="fix">→ ${it.dataset.exp}</span>`);
+      }
+      const d = document.createElement('div');
+      d.className = 'expl'; d.innerHTML = explain(it);
+      it.appendChild(d);
+    });
+    scoreEl.textContent = `Đúng ${sc}/${total}`;
+    checkBtn.disabled = true;
+    playSound(sc >= total * 0.7);
+    const r = pane.querySelector('.result');
+    r.style.display = 'block';
+    r.className = 'result ' + (sc >= total * 0.7 ? 'good' : 'mid');
+    r.innerHTML = sc === total ? '🎉 Xuất sắc! Bạn làm đúng tất cả.'
+      : sc >= total * 0.7 ? `👍 Tốt lắm: ${sc}/${total}. Xem lại các câu sai ở trên rồi bấm “Làm lại” để luyện thêm.`
+      : `💪 Bạn đúng ${sc}/${total}. Đọc phần giải thích dưới mỗi câu, rồi bấm “Làm lại” để thử lần nữa.`;
+  });
+}
+const FILL_DESC = '<b>Kéo</b> từ trong hộp “Từ cho sẵn” và <b>thả</b> vào ô trống — hộp từ luôn hiện phía trên khi bạn cuộn xuống. Kéo từ đã điền sang ô khác để đổi chỗ; kéo ra ngoài hoặc chạm vào nó để trả lại. Điền nguyên dạng, không cần chia. Xong thì bấm <b>Kiểm tra</b>.';
+
+// 3) Matching
+function buildMatching() {
+  const rows = shuffle([...matchItems]);
+  return head('Nối từ với nghĩa', FILL_DESC, `Đã điền 0/${rows.length}`, true) +
+    bankHtml(shuffle(rows.map(r => r.w))) +
+    `<div class="items">` + rows.map((r, n) => `<div class="item" data-exp="${r.w}">
+        <div class="item-line"><span class="item-num">${n + 1}</span><div class="item-body">${SLOT} <span class="def">= ${r.d}</span></div></div></div>`).join('') +
+    `</div><div class="result"></div>`;
+}
+
+// 4) Completion sets
+function buildComp(si) {
+  const set = compSets[si];
+  const order = shuffle(set.map((_, k) => k));
+  return head(`Điền từ – Bộ ${si + 1}`, FILL_DESC, `Đã điền 0/${set.length}`, true) +
+    bankHtml(shuffle(set.map(it => it.w))) +
+    `<div class="items">` + order.map((k, n) => `<div class="item" data-exp="${set[k].w}" data-k="${k}">
+        <div class="item-line"><span class="item-num">${n + 1}</span><div class="item-body">${set[k].s.replace('______', SLOT)}</div></div></div>`).join('') +
+    `</div><div class="result"></div>`;
+}
+const explainComp = si => it => `${miniInfo(MAP[it.dataset.exp])}<br>🇻🇳 ${compSets[si][+it.dataset.k].vi}`;
+
+// ======================== RENDER & TABS ========================
+const builders = {
+  learn:    { html: buildLearn, init: initLearn },
+  mcqDef:   { html: buildMcqDef, init: p => initMcq(p, W.length, fbDef) },
+  mcqFill:  { html: buildMcqFill, init: p => initMcq(p, fillItems.length, fbFill) },
+  matching: { html: buildMatching, init: p => initFill(p, it => miniInfo(MAP[it.dataset.exp])) },
+  comp1:    { html: () => buildComp(0), init: p => initFill(p, explainComp(0)) },
+  comp2:    { html: () => buildComp(1), init: p => initFill(p, explainComp(1)) },
+  comp3:    { html: () => buildComp(2), init: p => initFill(p, explainComp(2)) },
+  comp4:    { html: () => buildComp(3), init: p => initFill(p, explainComp(3)) }
+};
+const main = document.getElementById('main');
+let currentTab = 'learn';
+function renderPane(id) {
+  const pane = document.getElementById(id + 'Pane');
+  pane.innerHTML = builders[id].html();
+  builders[id].init(pane);
+}
+function showPane(id) {
+  document.querySelectorAll('.pane').forEach(p => p.classList.toggle('active', p.id === id + 'Pane'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === id));
+  currentTab = id;
+}
+function setStick() { document.documentElement.style.setProperty('--stick', (document.querySelector('.top').offsetHeight + 10) + 'px'); }
+
+main.innerHTML = Object.keys(builders).map(id => `<section id="${id}Pane" class="pane"></section>`).join('');
+Object.keys(builders).forEach(renderPane);
+showPane(currentTab);
+setStick();
+window.addEventListener('resize', setStick);
+
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+  showPane(t.dataset.tab);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}));
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-reset]')) { renderPane(currentTab); return; }
+  const say = e.target.closest('.say');
+  if (say) {
+    const k = say.dataset.say;
+    if (k[0] === 'w') speak(W[+k.slice(1)].w);
+    else { const [i, j] = k.slice(1).split('-').map(Number); speak(W[i].ex[j].en); }
+  }
+});
+</script>
+</body>
+</html>
